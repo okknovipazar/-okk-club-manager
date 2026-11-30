@@ -7,7 +7,7 @@ const client=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:tr
 const $=id=>document.getElementById(id), money=n=>Number(n).toLocaleString('sr-RS',{minimumFractionDigits:2,maximumFractionDigits:2}), msg=t=>$('msg').textContent=t;
 let id=null, items=[], sheets=[], ledger={bank:[],cash:[]}, editing=-1, dirty=false, busy=false;
 const labels={bank:'Banka',cash:'Gotovina – na ruke',receipt:'Gotovina – račun'};
-const common=['Voda','Fizioterapeut','Ostalo'], home=['Delegat','Prvi sudija','Drugi sudija','Pomoćni sudija','Putni troškovi','Obezbeđenje','Portir','Čistačica','Pomagač','Večera za sudije'], away=['Prevoz igrača','Gorivo – vozilo uprave','Gorivo – sopstveno vozilo','Putarine','Hrana za igrače','Dnevnica igrača','Dnevnica stručnog štaba'];
+const common=['Voda','Fizioterapeut','Ostalo'], home=['Delegat','Prvi sudija','Drugi sudija','Pomoćni sudija','Putni troškovi','Obezbeđenje','Portir','Čistačica','Pomagač','Ozvučenje','Oficijalni spiker','Večera za sudije'], away=['Prevoz igrača','Gorivo – vozilo uprave','Gorivo – sopstveno vozilo','Putarine','Hrana za igrače','Dnevnica igrača','Dnevnica stručnog štaba'];
 function option(value,label){return new Option(label,value)}
 function cats(){ $('categories').replaceChildren(...[...($('type').value==='domacin'?home:away),...common].map(x=>option(x,x))); }
 function links(){const method=$('method').value;const source=method==='bank'?'bank':'cash';$('link').replaceChildren(option('','Bez veze'),...ledger[source].filter(x=>!items.some((a,i)=>i!==editing&&a.link===source+':'+x.id)).map(x=>option(source+':'+x.id,x.datum+' | '+x.opis+' | '+money(x.iznos))));}
